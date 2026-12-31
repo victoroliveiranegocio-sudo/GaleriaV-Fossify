@@ -1,0 +1,45 @@
+name: Gerar APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar assinatura estavel (se secrets existirem)
+        env:
+          GALERIAV_KEYSTORE_B64: ${{ secrets.GALERIAV_KEYSTORE_B64 }}
+          GALERIAV_KEYSTORE_PASSWORD: ${{ secrets.GALERIAV_KEYSTORE_PASSWORD }}
+          GALERIAV_KEY_ALIAS: ${{ secrets.GALERIAV_KEY_ALIAS }}
+          GALERIAV_KEY_PASSWORD: ${{ secrets.GALERIAV_KEY_PASSWORD }}
+        run: |
+          if [ -n "$GALERIAV_KEYSTORE_B64" ]; then
+            echo "$GALERIAV_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/galeriav.keystore"
+            {
+              echo "SIGNING_STORE_FILE=$RUNNER_TEMP/galeriav.keystore"
+              echo "SIGNING_STORE_PASSWORD=$GALERIAV_KEYSTORE_PASSWORD"
+              echo "SIGNING_KEY_ALIAS=$GALERIAV_KEY_ALIAS"
+              echo "SIGNING_KEY_PASSWORD=$GALERIAV_KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Assinatura estavel GALERIAV_* ativa."
+          else
+            echo "Sem secrets GALERIAV_*: fallback de assinatura debug (APK instalavel, assinatura nao estavel entre execucoes)."
+          fi
+      - name: Compilar APK
+        run: ./gradlew assembleFossRelease --stacktrace
+      - name: Publicar release com o APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
+          APK=$(find app/build/outputs/apk -name '*.apk' | head -1)
+          cp "$APK" "GaleriaV-$VERSION.apk"
+          gh release create "v$VERSION" "GaleriaV-$VERSION.apk" --title "GALERIA V $VERSION" --notes "GaleriaV $VERSION (base Fossify Gallery, GPL-3.0) com Sites do DrawingV, editar em outro app e compartilhar." || gh release upload "v$VERSION" "GaleriaV-$VERSION.apk" --clobber
