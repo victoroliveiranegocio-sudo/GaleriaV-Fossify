@@ -1,0 +1,34 @@
+name: Aplicar pacote
+on:
+  push:
+    paths: ['galeria-pacote.zip']
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair pacote e commitar
+        run: |
+          unzip -o galeria-pacote.zip
+          rm galeria-pacote.zip .github/workflows/bootstrap.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "GALERIA V 2.0.0: Fossify com sites DrawingV, editar em outro app" || echo "nada para commitar"
+          git push
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar APK
+        run: ./gradlew assembleFossRelease --stacktrace
+      - name: Publicar release com o APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
+          APK=$(find app/build/outputs/apk -name '*.apk' | head -1)
+          cp "$APK" "GaleriaV-$VERSION.apk"
+          gh release create "v$VERSION" "GaleriaV-$VERSION.apk" --title "GALERIA V $VERSION" --notes "GaleriaV $VERSION (base Fossify Gallery, GPL-3.0) com Sites do DrawingV, editar em outro app e compartilhar." || gh release upload "v$VERSION" "GaleriaV-$VERSION.apk" --clobber
