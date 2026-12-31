@@ -37,3 +37,11 @@ Experience the beauty of intuitive material design with dynamic themes. Want mor
 <img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
 <img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
 </div>
+
+---
+
+## GaleriaV (fork)
+
+GaleriaV é um fork do Fossify Gallery (GPL-3.0, créditos e licença preservados), mantendo a interface do Fossify e agregando: função de Sites do DrawingV (salvar sites, leitura registrando imagens, download em lote na melhor qualidade), editar em outro app com escolha salva e compartilhar. Nome GaleriaV provisório, pacote `com.victor.galeriav`, ícone do mascote com câmera.
+
+Assinatura: secrets `GALERIAV_KEYSTORE_B64`, `GALERIAV_KEYSTORE_PASSWORD`, `GALERIAV_KEY_ALIAS` e `GALERIAV_KEY_PASSWORD` no GitHub Actions geram assinatura estável; sem eles, o CI usa fallback debug instalável.
