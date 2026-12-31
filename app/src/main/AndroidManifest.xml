@@ -9,6 +9,8 @@
         android:maxSdkVersion="40"
         tools:replace="android:maxSdkVersion" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
@@ -23,10 +25,6 @@
     <uses-permission
         android:name="android.permission.MANAGE_MEDIA"
         tools:ignore="ProtectedPermissions" />
-
-    <uses-permission
-        android:name="android.permission.ACCESS_NETWORK_STATE"
-        tools:node="remove" />
 
     <uses-permission
         android:name="android.permission.CAMERA"
@@ -52,6 +50,10 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
+        <activity android:name="com.victor.galeriav.sites.SitesActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name="com.victor.galeriav.sites.SiteBrowserActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name="com.victor.galeriav.sites.ImagePickerActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
 
         <activity
             android:name=".activities.SplashActivity"
