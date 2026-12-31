@@ -261,6 +261,13 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupSearchAllFiles() {
+        binding.settingsEditorApp.text = org.fossify.gallery.helpers.ExternalEditor.savedLabel(this) ?: getString(R.string.galeriav_ask_when_editing)
+        binding.settingsEditorAppHolder.setOnClickListener {
+            org.fossify.gallery.helpers.ExternalEditor.choose(this) {
+                binding.settingsEditorApp.text = org.fossify.gallery.helpers.ExternalEditor.savedLabel(this) ?: getString(R.string.galeriav_ask_when_editing)
+            }
+        }
+
         binding.settingsSearchAllFiles.isChecked = config.searchAllFilesByDefault
         binding.settingsSearchAllFilesHolder.setOnClickListener {
             binding.settingsSearchAllFiles.toggle()

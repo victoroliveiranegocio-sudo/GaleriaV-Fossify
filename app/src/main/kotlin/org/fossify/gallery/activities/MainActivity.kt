@@ -509,6 +509,7 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
                 R.id.column_count -> changeColumnCount()
                 R.id.set_as_default_folder -> setAsDefaultFolder()
                 R.id.more_apps_from_us -> launchMoreAppsFromUsIntent()
+                R.id.open_sites -> startActivity(android.content.Intent().setClassName(packageName, "com.victor.galeriav.sites.SitesActivity"))
                 R.id.settings -> launchSettings()
                 R.id.about -> launchAbout()
                 else -> return@setOnMenuItemClickListener false

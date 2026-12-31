@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Gallery</string>
+    <string name="app_launcher_name">GaleriaV</string>
     <string name="edit">Edit</string>
     <string name="open_camera">Open camera</string>
     <string name="hidden">(hidden)</string>
@@ -303,4 +303,8 @@
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
     -->
+    <string name="galeriav_sites">Sites</string>
+    <string name="galeriav_edit_other_app">Editar em outro app</string>
+    <string name="galeriav_editor_app">App de edição</string>
+    <string name="galeriav_ask_when_editing">Perguntar ao editar</string>
 </resources>

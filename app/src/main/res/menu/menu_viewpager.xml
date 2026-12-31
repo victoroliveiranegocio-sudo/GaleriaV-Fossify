@@ -91,6 +91,11 @@
         android:title="@string/edit"
         app:showAsAction="ifRoom" />
     <item
+        android:id="@+id/menu_edit_other"
+        android:showAsAction="never"
+        android:title="@string/galeriav_edit_other_app"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/menu_add_to_favorites"
         android:icon="@drawable/ic_star_outline_vector"
         android:title="@string/add_to_favorites"
